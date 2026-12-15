@@ -1,0 +1,94 @@
+PORT=7100
+TOKEN_KEY= "my-32-character-ultra-secure-and-ultra-long-secret"
+DATABASE_HOST= "rentnew.chst51rhzbma.us-east-1.rds.amazonaws.com"
+DATABASE_NAME= "crm_hoch"
+DATABASE_USERNAME= "crm"
+DATABASE_PASSWORD= ""
+DATABASE_PORT= "3306"
+
+
+# DATABASE_HOST= "localhost"
+# DATABASE_NAME= "crm_hoch_new"
+# DATABASE_USERNAME= "root"
+# DATABASE_PASSWORD= ""
+# DATABASE_PORT= "3306"
+
+APP_URL="http://192.168.0.126:7101"
+# PYTHON_API_URL = http://34.198.166.47:5000/
+PYTHON_API_URL = http://192.168.0.163:5000/
+
+PDF_SIGN_URL=http://192.168.0.105:7101/pdfSign/
+
+# Send Email configuration start
+
+
+SEND_MAIL="artihoch23@gmail.com"
+SEND_MAIL_PASSWORD=""
+SEND_MAIL_PORT="465"
+SEND_MAIL_HOST="smtp.gmail.com"
+
+# Send Email configuration end
+
+IS_REGENERATE_ADMIN_PASSWORD='true'
+IS_REGENERATE_ALL_USERS_PASSWORD='true'
+
+
+#CRON TIME
+
+# Schedule a cron job every morning at 8:00 AM to add leave for all leaves types
+LEAVE_CRON = "0 8 * * *"
+
+# Schedule the job to run at 10 PM every day for regenerate users password.
+REGENERATE_PASSWORD_CRON_TIME="0 22 * * *"
+
+# Schedule a cron job every month, 7th day at 11 PM for overdue bill mail send. 
+PAYMENT_OVERDUE_CRON_TIME="0 23 7 * *"
+
+# Schedule a cron job every 1 minute for screen capture
+SCREEN_CAPTURE_CRON_TIME="* * * * *"
+
+# Schedule a cron job on the 1st of every month at 9:00 AM to generate all employees' salary
+SALARY_GENERATE_CRON_TIME="0 9 1 * *"
+
+# Schedule a cron job midnight on the 1st of every month for generate all companies bill
+BILL_GENERATE_CRON_TIME="0 0 1 * *"
+
+# Schedule a cron job every midnight at 12:00 AM for close access of all modules for companies and its users if bill overdue.  
+OVERDUE_BILL_ACCESS_CRON_TIME="0 0 * * *"
+
+AWS_ACCESS_KEY=
+AWS_SECRET_KEY=
+AWS_BUCKET_NAME=hoch-crm
+
+# paymet gateway configuration
+SERVER_URL="http://192.168.0.126:7100"
+SALT_INDEX= 1
+
+SALT_KEY=""
+MERCHANT_ID="IHOCHINTECHUAT"
+MERCHANT_BASE_URL="https://api-preprod.phonepe.com/apis/pg-sandbox/pg/v1/pay"
+MERCHANT_STATUS_URL="https://api-preprod.phonepe.com/apis/pg-sandbox/pg/v1/status"
+# SALT_KEY=""
+# MERCHANT_ID="M22SPD0ET635I"
+# MERCHANT_BASE_URL="https://api.phonepe.com/apis/hermes/pg/v1/pay"
+# MERCHANT_STATUS_URL="https://api.phonepe.com/apis/hermes/pg/v1/status"
+
+REDIRECT_URL="/api/v1/order/check/status"
+SUCCESS_URL="/payment-success"
+FAILURE_URL="/payment-failure"
+
+# CRON FLAG
+
+REGENERATE_PASSWORD_USER_CRON= "true"
+REGENERATE_PASSWORD_ADMIN_CRON= "true"
+BILL_GENERATE_CRON= "true"
+SALARY_GENERATE_CRON= "true"
+OVERDUE_BILL_CLOSE_ACCESS_CRON= "true"
+OVERDUE_BILL_SEND_NOTIFICATION_CRON= "true"
+LEAVE_AUTO_APPROVE_CRON = "true"
+LEAVE_ABSENT_CRON = "true"
+AUTO_LOGOUT_CRON = "true"
+LEAVE_ATTENDANCE_CRON = "true"
+LEAVE_DSR_CRON = "true"
+LEAVE_LATE_MARK_CRON= "true"
+SCREEN_CAPTURE_CRON= "true"
